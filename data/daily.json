@@ -1,28 +1,53 @@
 {
-  "id": "1357",
-  "title": "Apply Discount Every n Orders",
-  "title_zh": "每隔 n 个顾客打折",
-  "slug": "apply-discount-every-n-orders",
-  "link": "https://leetcode.cn/problems/apply-discount-every-n-orders/",
-  "content": "<p>There is a supermarket that is frequented by many customers. The products sold at the supermarket are represented as two parallel integer arrays <code>products</code> and <code>prices</code>, where the <code>i<sup>th</sup></code> product has an ID of <code>products[i]</code> and a price of <code>prices[i]</code>.</p><p>When a customer is paying, their bill is represented as two parallel integer arrays <code>product</code> and <code>amount</code>, where the <code>j<sup>th</sup></code> product they purchased has an ID of <code>product[j]</code>, and <code>amount[j]</code> is how much of the product they bought. Their subtotal is calculated as the sum of each <code>amount[j] * (price of the j<sup>th</sup> product)</code>.</p><p>The supermarket decided to have a sale. Every <code>n<sup>th</sup></code> customer paying for their groceries will be given a <strong>percentage discount</strong>. The discount amount is given by <code>discount</code>, where they will be given <code>discount</code> percent off their subtotal. More formally, if their subtotal is <code>bill</code>, then they would actually pay <code>bill * ((100 - discount) / 100)</code>.</p><p>Implement the <code>Cashier</code> class:</p><ul><li><code>Cashier(int n, int discount, int[] products, int[] prices)</code> Initializes the object with <code>n</code>, the <code>discount</code>, and the <code>products</code> and their <code>prices</code>.</li><li><code>double getBill(int[] product, int[] amount)</code> Returns the final total of the bill with the discount applied (if any). Answers within <code>10<sup>-5</sup></code> of the actual value will be accepted.</li></ul><p> </p><p><strong class=\"example\">Example 1:</strong></p><pre><strong>Input</strong>[\"Cashier\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\"][[3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]],[[1,2],[1,2]],[[3,7],[10,10]],[[1,2,3,4,5,6,7],[1,1,1,1,1,1,1]],[[4],[10]],[[7,3],[10,10]],[[7,5,3,1,6,4,2],[10,10,10,9,9,9,7]],[[2,3,5],[5,3,2]]]<strong>Output</strong>[null,500.0,4000.0,800.0,4000.0,4000.0,7350.0,2500.0]<strong>Explanation</strong>Cashier cashier = new Cashier(3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]);cashier.getBill([1,2],[1,2]);                        // return 500.0. 1<sup>st</sup> customer, no discount.                                                     // bill = 1 * 100 + 2 * 200 = 500.cashier.getBill([3,7],[10,10]);                      // return 4000.0. 2<sup>nd</sup> customer, no discount.                                                     // bill = 10 * 300 + 10 * 100 = 4000.cashier.getBill([1,2,3,4,5,6,7],[1,1,1,1,1,1,1]);    // return 800.0. 3<sup>rd</sup> customer, 50% discount.                                                     // Original bill = 1600                                                     // Actual bill = 1600 * ((100 - 50) / 100) = 800.cashier.getBill([4],[10]);                           // return 4000.0. 4<sup>th</sup> customer, no discount.cashier.getBill([7,3],[10,10]);                      // return 4000.0. 5<sup>th</sup> customer, no discount.cashier.getBill([7,5,3,1,6,4,2],[10,10,10,9,9,9,7]); // return 7350.0. 6<sup>th</sup> customer, 50% discount.                                                     // Original bill = 14700, but with                                                     // Actual bill = 14700 * ((100 - 50) / 100) = 7350.cashier.getBill([2,3,5],[5,3,2]);                    // return 2500.0.  7<sup>th</sup> customer, no discount.</pre><p> </p><p><strong>Constraints:</strong></p><ul><li><code>1 <= n <= 10<sup>4</sup></code></li><li><code>0 <= discount <= 100</code></li><li><code>1 <= products.length <= 200</code></li><li><code>prices.length == products.length</code></li><li><code>1 <= products[i] <= 200</code></li><li><code>1 <= prices[i] <= 1000</code></li><li>The elements in <code>products</code> are <strong>unique</strong>.</li><li><code>1 <= product.length <= products.length</code></li><li><code>amount.length == product.length</code></li><li><code>product[j]</code> exists in <code>products</code>.</li><li><code>1 <= amount[j] <= 1000</code></li><li>The elements of <code>product</code> are <strong>unique</strong>.</li><li>At most <code>1000</code> calls will be made to <code>getBill</code>.</li><li>Answers within <code>10<sup>-5</sup></code> of the actual value will be accepted.</li></ul>",
-  "translatedContent": "<p>超市里正在举行打折活动，每隔 <code>n</code> 个顾客会得到 <code>discount</code> 的折扣。</p><p>超市里有一些商品，第 <code>i</code> 种商品为 <code>products[i]</code> 且每件单品的价格为 <code>prices[i]</code> 。</p><p>结账系统会统计顾客的数目，每隔 <code>n</code> 个顾客结账时，该顾客的账单都会打折，折扣为 <code>discount</code> （也就是如果原本账单为 <code>x</code> ，那么实际金额会变成 <code>x - (discount * x) / 100</code> ），然后系统会重新开始计数。</p><p>顾客会购买一些商品， <code>product[i]</code> 是顾客购买的第 <code>i</code> 种商品， <code>amount[i]</code> 是对应的购买该种商品的数目。</p><p>请你实现 <code>Cashier</code> 类：</p><ul><li><code>Cashier(int n, int discount, int[] products, int[] prices)</code> 初始化实例对象，参数分别为打折频率 <code>n</code> ，折扣大小 <code>discount</code> ，超市里的商品列表 <code>products</code> 和它们的价格 <code>prices</code> 。</li><li><code>double getBill(int[] product, int[] amount)</code> 返回账单的实际金额（如果有打折，请返回打折后的结果）。返回结果与标准答案误差在 <code>10^-5</code> 以内都视为正确结果。</li></ul><p> </p><p><strong>示例 1：</strong></p><pre><strong>输入</strong>[\"Cashier\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\",\"getBill\"][[3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]],[[1,2],[1,2]],[[3,7],[10,10]],[[1,2,3,4,5,6,7],[1,1,1,1,1,1,1]],[[4],[10]],[[7,3],[10,10]],[[7,5,3,1,6,4,2],[10,10,10,9,9,9,7]],[[2,3,5],[5,3,2]]]<strong>输出</strong>[null,500.0,4000.0,800.0,4000.0,4000.0,7350.0,2500.0]<strong>解释</strong>Cashier cashier = new Cashier(3,50,[1,2,3,4,5,6,7],[100,200,300,400,300,200,100]);cashier.getBill([1,2],[1,2]);                        // 返回 500.0, 账单金额为 = 1 * 100 + 2 * 200 = 500.cashier.getBill([3,7],[10,10]);                      // 返回 4000.0cashier.getBill([1,2,3,4,5,6,7],[1,1,1,1,1,1,1]);    // 返回 800.0 ，账单原本为 1600.0 ，但由于该顾客是第三位顾客，他将得到 50% 的折扣，所以实际金额为 1600 - 1600 * (50 / 100) = 800 。cashier.getBill([4],[10]);                           // 返回 4000.0cashier.getBill([7,3],[10,10]);                      // 返回 4000.0cashier.getBill([7,5,3,1,6,4,2],[10,10,10,9,9,9,7]); // 返回 7350.0 ，账单原本为 14700.0 ，但由于系统计数再次达到三，该顾客将得到 50% 的折扣，实际金额为 7350.0 。cashier.getBill([2,3,5],[5,3,2]);                    // 返回 2500.0</pre><p> </p><p><strong>提示：</strong></p><ul><li><code>1 <= n <= 10^4</code></li><li><code>0 <= discount <= 100</code></li><li><code>1 <= products.length <= 200</code></li><li><code>1 <= products[i] <= 200</code></li><li><code>products</code> 列表中 <strong>不会</strong> 有重复的元素。</li><li><code>prices.length == products.length</code></li><li><code>1 <= prices[i] <= 1000</code></li><li><code>1 <= product.length <= products.length</code></li><li><code>product[i]</code> 在 <code>products</code> 出现过。</li><li><code>amount.length == product.length</code></li><li><code>1 <= amount[i] <= 1000</code></li><li>最多有 <code>1000</code> 次对 <code>getBill</code> 函数的调用。</li><li>返回结果与标准答案误差在 <code>10^-5</code> 以内都视为正确结果。</li></ul>",
+  "id": "1201",
+  "title": "Ugly Number III",
+  "title_zh": "丑数 III",
+  "slug": "ugly-number-iii",
+  "link": "https://leetcode.cn/problems/ugly-number-iii/",
+  "content": "<p>An <strong>ugly number</strong> is a positive integer that is divisible by <code>a</code>, <code>b</code>, or <code>c</code>.</p><p>Given four integers <code>n</code>, <code>a</code>, <code>b</code>, and <code>c</code>, return the <code>n<sup>th</sup></code> <strong>ugly number</strong>.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><pre><strong>Input:</strong> n = 3, a = 2, b = 3, c = 5<strong>Output:</strong> 4<strong>Explanation:</strong> The ugly numbers are 2, 3, 4, 5, 6, 8, 9, 10... The 3<sup>rd</sup> is 4.</pre><p><strong class=\"example\">Example 2:</strong></p><pre><strong>Input:</strong> n = 4, a = 2, b = 3, c = 4<strong>Output:</strong> 6<strong>Explanation:</strong> The ugly numbers are 2, 3, 4, 6, 8, 9, 10, 12... The 4<sup>th</sup> is 6.</pre><p><strong class=\"example\">Example 3:</strong></p><pre><strong>Input:</strong> n = 5, a = 2, b = 11, c = 13<strong>Output:</strong> 10<strong>Explanation:</strong> The ugly numbers are 2, 4, 6, 8, 10, 11, 12, 13... The 5<sup>th</sup> is 10.</pre><p> </p><p><strong>Constraints:</strong></p><ul><li><code>1 <= n, a, b, c <= 10<sup>9</sup></code></li><li><code>1 <= a * b * c <= 10<sup>18</sup></code></li><li>It is guaranteed that the result will be in range <code>[1, 2 * 10<sup>9</sup>]</code>.</li></ul>",
+  "translatedContent": "<p>丑数是可以被 <code>a</code> <strong>或</strong> <code>b</code> <strong>或</strong> <code>c</code> 整除的 <strong>正整数</strong> 。</p><p>给你四个整数：<code>n</code> 、<code>a</code> 、<code>b</code> 、<code>c</code> ，请你设计一个算法来找出第 <code>n</code> 个丑数。</p><p> </p><p><strong>示例 1：</strong></p><pre><strong>输入：</strong>n = 3, a = 2, b = 3, c = 5<strong>输出：</strong>4<strong>解释：</strong>丑数序列为 2, 3, 4, 5, 6, 8, 9, 10... 其中第 3 个是 4。</pre><p><strong>示例 2：</strong></p><pre><strong>输入：</strong>n = 4, a = 2, b = 3, c = 4<strong>输出：</strong>6<strong>解释：</strong>丑数序列为 2, 3, 4, 6, 8, 9, 10, 12... 其中第 4 个是 6。</pre><p><strong>示例 3：</strong></p><pre><strong>输入：</strong>n = 5, a = 2, b = 11, c = 13<strong>输出：</strong>10<strong>解释：</strong>丑数序列为 2, 4, 6, 8, 10, 11, 12, 13... 其中第 5 个是 10。</pre><p> </p><p><strong>提示：</strong></p><ul><li><code>1 <= n, a, b, c <= 10<sup>9</sup></code></li><li><code>1 <= a * b * c <= 10<sup>18</sup></code></li><li>本题结果在 <code>[1, 2 * 10<sup>9</sup>]</code> 的范围内</li></ul>",
   "difficulty": "Medium",
   "topicTags": [
     {
-      "name": "Design",
-      "slug": "design",
-      "translatedName": "设计"
+      "name": "Math",
+      "slug": "math",
+      "translatedName": "数学"
     },
     {
-      "name": "Array",
-      "slug": "array",
-      "translatedName": "数组"
+      "name": "Binary Search",
+      "slug": "binary-search",
+      "translatedName": "二分查找"
     },
     {
-      "name": "Hash Table",
-      "slug": "hash-table",
-      "translatedName": "哈希表"
+      "name": "Combinatorics",
+      "slug": "combinatorics",
+      "translatedName": "组合数学"
+    },
+    {
+      "name": "最大公约数",
+      "slug": "greatest-common-divisor",
+      "translatedName": null
+    },
+    {
+      "name": "Number Theory",
+      "slug": "number-theory",
+      "translatedName": "数论"
+    },
+    {
+      "name": "容斥原理",
+      "slug": "inclusion-exclusion-principle",
+      "translatedName": null
+    },
+    {
+      "name": "欧几里得算法",
+      "slug": "euclidean-algorithm",
+      "translatedName": null
+    },
+    {
+      "name": "最小公倍数",
+      "slug": "least-common-multiple",
+      "translatedName": null
     }
   ],
-  "date": "2026-11-30"
+  "date": "2026-12-01"
 }
