@@ -1,12 +1,12 @@
 {
-  "id": "1202",
-  "title": "Smallest String With Swaps",
-  "title_zh": "交换字符串中的元素",
-  "slug": "smallest-string-with-swaps",
-  "link": "https://leetcode.cn/problems/smallest-string-with-swaps/",
-  "content": "<p>You are given a string <code>s</code>, and an array of pairs of indices in the string <code>pairs</code> where <code>pairs[i] = [a, b]</code> indicates 2 indices(0-indexed) of the string.</p><p>You can swap the characters at any pair of indices in the given <code>pairs</code> <strong>any number of times</strong>.</p><p>Return the lexicographically smallest string that <code>s</code> can be changed to after using the swaps.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><pre><strong>Input:</strong> s = \"dcab\", pairs = [[0,3],[1,2]]<strong>Output:</strong> \"bacd\"<strong>Explaination:</strong> Swap s[0] and s[3], s = \"bcad\"Swap s[1] and s[2], s = \"bacd\"</pre><p><strong class=\"example\">Example 2:</strong></p><pre><strong>Input:</strong> s = \"dcab\", pairs = [[0,3],[1,2],[0,2]]<strong>Output:</strong> \"abcd\"<strong>Explaination: </strong>Swap s[0] and s[3], s = \"bcad\"Swap s[0] and s[2], s = \"acbd\"Swap s[1] and s[2], s = \"abcd\"</pre><p><strong class=\"example\">Example 3:</strong></p><pre><strong>Input:</strong> s = \"cba\", pairs = [[0,1],[1,2]]<strong>Output:</strong> \"abc\"<strong>Explaination: </strong>Swap s[0] and s[1], s = \"bca\"Swap s[1] and s[2], s = \"bac\"Swap s[0] and s[1], s = \"abc\"</pre><p> </p><p><strong>Constraints:</strong></p><ul><li><code>1 <= s.length <= 10^5</code></li><li><code>0 <= pairs.length <= 10^5</code></li><li><code>0 <= pairs[i][0], pairs[i][1] < s.length</code></li><li><code>s</code> only contains lower case English letters.</li></ul>",
-  "translatedContent": "<p>给你一个字符串 <code>s</code>，以及该字符串中的一些「索引对」数组 <code>pairs</code>，其中 <code>pairs[i] = [a, b]</code> 表示字符串中的两个索引（编号从 0 开始）。</p><p>你可以 <strong>任意多次交换</strong> 在 <code>pairs</code> 中任意一对索引处的字符。</p><p>返回在经过若干次交换后，<code>s</code> 可以变成的按字典序最小的字符串。</p><p> </p><p><strong>示例 1:</strong></p><pre><strong>输入：</strong>s = \"dcab\", pairs = [[0,3],[1,2]]<strong>输出：</strong>\"bacd\"<strong>解释：</strong> 交换 s[0] 和 s[3], s = \"bcad\"交换 s[1] 和 s[2], s = \"bacd\"</pre><p><strong>示例 2：</strong></p><pre><strong>输入：</strong>s = \"dcab\", pairs = [[0,3],[1,2],[0,2]]<strong>输出：</strong>\"abcd\"<strong>解释：</strong>交换 s[0] 和 s[3], s = \"bcad\"交换 s[0] 和 s[2], s = \"acbd\"交换 s[1] 和 s[2], s = \"abcd\"</pre><p><strong>示例 3：</strong></p><pre><strong>输入：</strong>s = \"cba\", pairs = [[0,1],[1,2]]<strong>输出：</strong>\"abc\"<strong>解释：</strong>交换 s[0] 和 s[1], s = \"bca\"交换 s[1] 和 s[2], s = \"bac\"交换 s[0] 和 s[1], s = \"abc\"</pre><p> </p><p><strong>提示：</strong></p><ul><li><code>1 <= s.length <= 10^5</code></li><li><code>0 <= pairs.length <= 10^5</code></li><li><code>0 <= pairs[i][0], pairs[i][1] < s.length</code></li><li><code>s</code> 中只含有小写英文字母</li></ul>",
-  "difficulty": "Medium",
+  "id": "1203",
+  "title": "Sort Items by Groups Respecting Dependencies",
+  "title_zh": "项目管理",
+  "slug": "sort-items-by-groups-respecting-dependencies",
+  "link": "https://leetcode.cn/problems/sort-items-by-groups-respecting-dependencies/",
+  "content": "<p>There are <code>n</code> items each belonging to zero or one of <code>m</code> groups where <code>group[i]</code> is the group that the <code>i</code>-th item belongs to and it&#39;s equal to <code>-1</code> if the <code>i</code>-th item belongs to no group. The items and the groups are zero indexed. A group can have no item belonging to it.</p><p>Return a sorted list of the items such that:</p><ul><li>The items that belong to the same group are next to each other in the sorted list.</li><li>There are some relations between these items where <code>beforeItems[i]</code> is a list containing all the items that should come before the <code>i</code>-th item in the sorted array (to the left of the <code>i</code>-th item).</li></ul><p>Return any solution if there is more than one solution and return an <strong>empty list</strong> if there is no solution.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><p><strong><img alt=\"\" src=\"https://assets.leetcode.com/uploads/2019/09/11/1359_ex1.png\" style=\"width: 191px; height: 181px;\" /></strong></p><pre><strong>Input:</strong> n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]<strong>Output:</strong> [6,3,4,1,5,2,0,7]</pre><p><strong class=\"example\">Example 2:</strong></p><pre><strong>Input:</strong> n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3],[],[4],[]]<strong>Output:</strong> []<strong>Explanation:</strong> This is the same as example 1 except that 4 needs to be before 6 in the sorted list.</pre><p> </p><p><strong>Constraints:</strong></p><ul><li><code>1 <= m <= n <= 3 * 10<sup>4</sup></code></li><li><code>group.length == beforeItems.length == n</code></li><li><code>-1 <= group[i] <= m - 1</code></li><li><code>0 <= beforeItems[i].length <= n - 1</code></li><li><code>0 <= beforeItems[i][j] <= n - 1</code></li><li><code>i != beforeItems[i][j]</code></li><li><code>beforeItems[i] </code>does not contain duplicates elements.</li></ul>",
+  "translatedContent": "<p>有 <code>n</code> 个项目，每个项目或者不属于任何小组，或者属于 <code>m</code> 个小组之一。<code>group[i]</code> 表示第 <code>i</code> 个项目所属的小组，如果第 <code>i</code> 个项目不属于任何小组，则 <code>group[i]</code> 等于 <code>-1</code>。项目和小组都是从零开始编号的。可能存在小组不负责任何项目，即没有任何项目属于这个小组。</p><p>请你帮忙按要求安排这些项目的进度，并返回排序后的项目列表：</p><ul><li>同一小组的项目，排序后在列表中彼此相邻。</li><li>项目之间存在一定的依赖关系，我们用一个列表 <code>beforeItems</code> 来表示，其中 <code>beforeItems[i]</code> 表示在进行第 <code>i</code> 个项目前（位于第 <code>i</code> 个项目左侧）应该完成的所有项目。</li></ul><p>如果存在多个解决方案，只需要返回其中任意一个即可。如果没有合适的解决方案，就请返回一个 <strong>空列表 </strong>。</p><p> </p><p><strong>示例 1：</strong></p><p><strong><img alt=\"\" src=\"https://assets.leetcode.cn/aliyun-lc-upload/uploads/2019/09/22/1359_ex1.png\" style=\"height: 181px; width: 191px;\" /></strong></p><pre><strong>输入：</strong>n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]<strong>输出：</strong>[6,3,4,1,5,2,0,7]</pre><p><strong>示例 2：</strong></p><pre><strong>输入：</strong>n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3],[],[4],[]]<strong>输出：</strong>[]<strong>解释：</strong>与示例 1 大致相同，但是在排序后的列表中，4 必须放在 6 的前面。</pre><p> </p><p><strong>提示：</strong></p><ul><li><code>1 <= m <= n <= 3 * 10<sup>4</sup></code></li><li><code>group.length == beforeItems.length == n</code></li><li><code>-1 <= group[i] <= m - 1</code></li><li><code>0 <= beforeItems[i].length <= n - 1</code></li><li><code>0 <= beforeItems[i][j] <= n - 1</code></li><li><code>i != beforeItems[i][j]</code></li><li><code>beforeItems[i]</code> 不含重复元素</li></ul>",
+  "difficulty": "Hard",
   "topicTags": [
     {
       "name": "Depth-First Search",
@@ -19,30 +19,20 @@
       "translatedName": "广度优先搜索"
     },
     {
-      "name": "Union Find",
-      "slug": "union-find",
-      "translatedName": "并查集"
+      "name": "Graph",
+      "slug": "graph",
+      "translatedName": "图"
     },
     {
-      "name": "Array",
-      "slug": "array",
-      "translatedName": "数组"
+      "name": "Topological Sort",
+      "slug": "topological-sort",
+      "translatedName": "拓扑排序"
     },
     {
-      "name": "Hash Table",
-      "slug": "hash-table",
-      "translatedName": "哈希表"
-    },
-    {
-      "name": "String",
-      "slug": "string",
-      "translatedName": "字符串"
-    },
-    {
-      "name": "Sorting",
-      "slug": "sorting",
-      "translatedName": "排序"
+      "name": "有向无环图",
+      "slug": "directed-acyclic-graph",
+      "translatedName": null
     }
   ],
-  "date": "2026-12-02"
+  "date": "2026-12-03"
 }
