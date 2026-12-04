@@ -1,38 +1,23 @@
 {
-  "id": "1203",
-  "title": "Sort Items by Groups Respecting Dependencies",
-  "title_zh": "项目管理",
-  "slug": "sort-items-by-groups-respecting-dependencies",
-  "link": "https://leetcode.cn/problems/sort-items-by-groups-respecting-dependencies/",
-  "content": "<p>There are <code>n</code> items each belonging to zero or one of <code>m</code> groups where <code>group[i]</code> is the group that the <code>i</code>-th item belongs to and it&#39;s equal to <code>-1</code> if the <code>i</code>-th item belongs to no group. The items and the groups are zero indexed. A group can have no item belonging to it.</p><p>Return a sorted list of the items such that:</p><ul><li>The items that belong to the same group are next to each other in the sorted list.</li><li>There are some relations between these items where <code>beforeItems[i]</code> is a list containing all the items that should come before the <code>i</code>-th item in the sorted array (to the left of the <code>i</code>-th item).</li></ul><p>Return any solution if there is more than one solution and return an <strong>empty list</strong> if there is no solution.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><p><strong><img alt=\"\" src=\"https://assets.leetcode.com/uploads/2019/09/11/1359_ex1.png\" style=\"width: 191px; height: 181px;\" /></strong></p><pre><strong>Input:</strong> n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]<strong>Output:</strong> [6,3,4,1,5,2,0,7]</pre><p><strong class=\"example\">Example 2:</strong></p><pre><strong>Input:</strong> n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3],[],[4],[]]<strong>Output:</strong> []<strong>Explanation:</strong> This is the same as example 1 except that 4 needs to be before 6 in the sorted list.</pre><p> </p><p><strong>Constraints:</strong></p><ul><li><code>1 <= m <= n <= 3 * 10<sup>4</sup></code></li><li><code>group.length == beforeItems.length == n</code></li><li><code>-1 <= group[i] <= m - 1</code></li><li><code>0 <= beforeItems[i].length <= n - 1</code></li><li><code>0 <= beforeItems[i][j] <= n - 1</code></li><li><code>i != beforeItems[i][j]</code></li><li><code>beforeItems[i] </code>does not contain duplicates elements.</li></ul>",
-  "translatedContent": "<p>有 <code>n</code> 个项目，每个项目或者不属于任何小组，或者属于 <code>m</code> 个小组之一。<code>group[i]</code> 表示第 <code>i</code> 个项目所属的小组，如果第 <code>i</code> 个项目不属于任何小组，则 <code>group[i]</code> 等于 <code>-1</code>。项目和小组都是从零开始编号的。可能存在小组不负责任何项目，即没有任何项目属于这个小组。</p><p>请你帮忙按要求安排这些项目的进度，并返回排序后的项目列表：</p><ul><li>同一小组的项目，排序后在列表中彼此相邻。</li><li>项目之间存在一定的依赖关系，我们用一个列表 <code>beforeItems</code> 来表示，其中 <code>beforeItems[i]</code> 表示在进行第 <code>i</code> 个项目前（位于第 <code>i</code> 个项目左侧）应该完成的所有项目。</li></ul><p>如果存在多个解决方案，只需要返回其中任意一个即可。如果没有合适的解决方案，就请返回一个 <strong>空列表 </strong>。</p><p> </p><p><strong>示例 1：</strong></p><p><strong><img alt=\"\" src=\"https://assets.leetcode.cn/aliyun-lc-upload/uploads/2019/09/22/1359_ex1.png\" style=\"height: 181px; width: 191px;\" /></strong></p><pre><strong>输入：</strong>n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]<strong>输出：</strong>[6,3,4,1,5,2,0,7]</pre><p><strong>示例 2：</strong></p><pre><strong>输入：</strong>n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3],[],[4],[]]<strong>输出：</strong>[]<strong>解释：</strong>与示例 1 大致相同，但是在排序后的列表中，4 必须放在 6 的前面。</pre><p> </p><p><strong>提示：</strong></p><ul><li><code>1 <= m <= n <= 3 * 10<sup>4</sup></code></li><li><code>group.length == beforeItems.length == n</code></li><li><code>-1 <= group[i] <= m - 1</code></li><li><code>0 <= beforeItems[i].length <= n - 1</code></li><li><code>0 <= beforeItems[i][j] <= n - 1</code></li><li><code>i != beforeItems[i][j]</code></li><li><code>beforeItems[i]</code> 不含重复元素</li></ul>",
-  "difficulty": "Hard",
+  "id": "3884",
+  "title": "First Matching Character From Both Ends",
+  "title_zh": "双端字符匹配",
+  "slug": "first-matching-character-from-both-ends",
+  "link": "https://leetcode.cn/problems/first-matching-character-from-both-ends/",
+  "content": "<p>You are given a string <code>s</code> of length <code>n</code> consisting of lowercase English letters.</p><p>Return the smallest index <code>i</code> such that <code>s[i] == s[n - i - 1]</code>.</p><p>If no such index exists, return -1.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><div class=\"example-block\"><p><strong>Input:</strong> <span class=\"example-io\">s = \"abcacbd\"</span></p><p><strong>Output:</strong> <span class=\"example-io\">1</span></p><p><strong>Explanation:</strong></p><p>At index <code>i = 1</code>, <code>s[1]</code> and <code>s[5]</code> are both <code>&#39;b&#39;</code>.</p><p>No smaller index satisfies the condition, so the answer is 1.</p></div><p><strong class=\"example\">Example 2:</strong></p><div class=\"example-block\"><p><strong>Input:</strong> <span class=\"example-io\">s = \"abc\"</span></p><p><strong>Output:</strong> <span class=\"example-io\">1</span></p><p><strong>Explanation:</strong></p><p>​​​​​​​At index <code>i = 1</code>, the two compared positions coincide, so both characters are <code>&#39;b&#39;</code>.</p><p>No smaller index satisfies the condition, so the answer is 1.</p></div><p><strong class=\"example\">Example 3:</strong></p><div class=\"example-block\"><p><strong>Input:</strong> <span class=\"example-io\">s = \"abcdab\"</span></p><p><strong>Output:</strong> <span class=\"example-io\">-1</span></p><p><strong>Explanation:</strong></p><p>​​​​​​​For every index <code>i</code>, the characters at positions <code>i</code> and <code>n - i - 1</code> are different.</p><p>Therefore, no valid index exists, so the answer is -1.</p></div><p> </p><p><strong>Constraints:</strong></p><ul><li><code>1 <= n == s.length <= 100</code></li><li><code>s</code> consists of lowercase English letters.</li></ul>",
+  "translatedContent": "<p>给你一个长度为 <code>n</code> 的字符串 <code>s</code>，其中只包含小写英文字母。</p><p>返回最小的下标 <code>i</code>，使得 <code>s[i] == s[n - i - 1]</code>。</p><p>如果不存在这样的下标，返回 <code>-1</code>。</p><p> </p><p><strong class=\"example\">示例 1：</strong></p><div class=\"example-block\"><p><strong>输入：</strong> <span class=\"example-io\">s = \"abcacbd\"</span></p><p><strong>输出：</strong> <span class=\"example-io\">1</span></p><p><strong>解释：</strong></p><p>在下标 <code>i = 1</code> 处，<code>s[1]</code> 和 <code>s[5]</code> 的值均为 <code>'b'</code>。</p><p>没有更小的下标满足条件，因此答案是 1。</p></div><p><strong class=\"example\">示例 2：</strong></p><div class=\"example-block\"><p><strong>输入：</strong> <span class=\"example-io\">s = \"abc\"</span></p><p><strong>输出：</strong> <span class=\"example-io\">1</span></p><p><strong>解释：</strong></p><p>​​​​​​​在下标 <code>i = 1</code> 处，左右对应位置重合，因此字符均为 <code>'b'</code>。</p><p>没有更小的下标满足条件，因此答案是 1。</p></div><p><strong class=\"example\">示例 3：</strong></p><div class=\"example-block\"><p><strong>输入：</strong> <span class=\"example-io\">s = \"abcdab\"</span></p><p><strong>输出：</strong> <span class=\"example-io\">-1</span></p><p><strong>解释：</strong></p><p>​​​​​​​对于每个下标 <code>i</code>，位置 <code>i</code> 和 <code>n - i - 1</code> 的字符均不相同。</p><p>因此，不存在有效下标，答案是 <code>-1</code>。</p></div><p> </p><p><strong>提示：</strong></p><ul><li><code>1 <= n == s.length <= 100</code></li><li><code>s</code> 仅包含小写英文字母。</li></ul>",
+  "difficulty": "Easy",
   "topicTags": [
     {
-      "name": "Depth-First Search",
-      "slug": "depth-first-search",
-      "translatedName": "深度优先搜索"
+      "name": "Two Pointers",
+      "slug": "two-pointers",
+      "translatedName": "双指针"
     },
     {
-      "name": "Breadth-First Search",
-      "slug": "breadth-first-search",
-      "translatedName": "广度优先搜索"
-    },
-    {
-      "name": "Graph",
-      "slug": "graph",
-      "translatedName": "图"
-    },
-    {
-      "name": "Topological Sort",
-      "slug": "topological-sort",
-      "translatedName": "拓扑排序"
-    },
-    {
-      "name": "有向无环图",
-      "slug": "directed-acyclic-graph",
-      "translatedName": null
+      "name": "String",
+      "slug": "string",
+      "translatedName": "字符串"
     }
   ],
-  "date": "2026-12-03"
+  "date": "2026-12-04"
 }
