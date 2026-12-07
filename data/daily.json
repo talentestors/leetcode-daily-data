@@ -1,43 +1,28 @@
 {
-  "id": "2097",
-  "title": "Valid Arrangement of Pairs",
-  "title_zh": "合法重新排列数对",
-  "slug": "valid-arrangement-of-pairs",
-  "link": "https://leetcode.cn/problems/valid-arrangement-of-pairs/",
-  "content": "<p>You are given a <strong>0-indexed</strong> 2D integer array <code>pairs</code> where <code>pairs[i] = [start<sub>i</sub>, end<sub>i</sub>]</code>. An arrangement of <code>pairs</code> is <strong>valid</strong> if for every index <code>i</code> where <code>1 <= i < pairs.length</code>, we have <code>end<sub>i-1</sub> == start<sub>i</sub></code>.</p><p>Return <em><strong>any</strong> valid arrangement of </em><code>pairs</code>.</p><p><strong>Note:</strong> The inputs will be generated such that there exists a valid arrangement of <code>pairs</code>.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><pre><strong>Input:</strong> pairs = [[5,1],[4,5],[11,9],[9,4]]<strong>Output:</strong> [[11,9],[9,4],[4,5],[5,1]]<strong>Explanation:</strong>This is a valid arrangement since end<sub>i-1</sub> always equals start<sub>i</sub>.end<sub>0</sub> = 9 == 9 = start<sub>1</sub> end<sub>1</sub> = 4 == 4 = start<sub>2</sub>end<sub>2</sub> = 5 == 5 = start<sub>3</sub></pre><p><strong class=\"example\">Example 2:</strong></p><pre><strong>Input:</strong> pairs = [[1,3],[3,2],[2,1]]<strong>Output:</strong> [[1,3],[3,2],[2,1]]<strong>Explanation:</strong>This is a valid arrangement since end<sub>i-1</sub> always equals start<sub>i</sub>.end<sub>0</sub> = 3 == 3 = start<sub>1</sub>end<sub>1</sub> = 2 == 2 = start<sub>2</sub>The arrangements [[2,1],[1,3],[3,2]] and [[3,2],[2,1],[1,3]] are also valid.</pre><p><strong class=\"example\">Example 3:</strong></p><pre><strong>Input:</strong> pairs = [[1,2],[1,3],[2,1]]<strong>Output:</strong> [[1,2],[2,1],[1,3]]<strong>Explanation:</strong>This is a valid arrangement since end<sub>i-1</sub> always equals start<sub>i</sub>.end<sub>0</sub> = 2 == 2 = start<sub>1</sub>end<sub>1</sub> = 1 == 1 = start<sub>2</sub></pre><p> </p><p><strong>Constraints:</strong></p><ul><li><code>1 <= pairs.length <= 10<sup>5</sup></code></li><li><code>pairs[i].length == 2</code></li><li><code>0 <= start<sub>i</sub>, end<sub>i</sub> <= 10<sup>9</sup></code></li><li><code>start<sub>i</sub> != end<sub>i</sub></code></li><li>No two pairs are exactly the same.</li><li>There <strong>exists</strong> a valid arrangement of <code>pairs</code>.</li></ul>",
-  "translatedContent": "<p>给你一个下标从 <strong>0</strong> 开始的二维整数数组 <code>pairs</code> ，其中 <code>pairs[i] = [start<sub>i</sub>, end<sub>i</sub>]</code> 。如果 <code>pairs</code> 的一个重新排列，满足对每一个下标 <code>i</code> （ <code>1 <= i < pairs.length</code> ）都有 <code>end<sub>i-1</sub> == start<sub>i</sub></code><sub> </sub>，那么我们就认为这个重新排列是 <code>pairs</code> 的一个 <strong>合法重新排列</strong> 。</p><p>请你返回 <strong>任意一个</strong> <code>pairs</code> 的合法重新排列。</p><p><b>注意：</b>数据保证至少存在一个 <code>pairs</code> 的合法重新排列。</p><p> </p><p><strong>示例 1：</strong></p><pre><b>输入：</b>pairs = [[5,1],[4,5],[11,9],[9,4]]<b>输出：</b>[[11,9],[9,4],[4,5],[5,1]]<strong>解释：</strong>输出的是一个合法重新排列，因为每一个 end<sub>i-1</sub> 都等于 start<sub>i</sub> 。end<sub>0</sub> = 9 == 9 = start<sub>1</sub> end<sub>1</sub> = 4 == 4 = start<sub>2</sub>end<sub>2</sub> = 5 == 5 = start<sub>3</sub></pre><p><strong>示例 2：</strong></p><pre><b>输入：</b>pairs = [[1,3],[3,2],[2,1]]<b>输出：</b>[[1,3],[3,2],[2,1]]<strong>解释：</strong>输出的是一个合法重新排列，因为每一个 end<sub>i-1</sub> 都等于 start<sub>i</sub> 。end<sub>0</sub> = 3 == 3 = start<sub>1</sub>end<sub>1</sub> = 2 == 2 = start<sub>2</sub>重新排列后的数组 [[2,1],[1,3],[3,2]] 和 [[3,2],[2,1],[1,3]] 都是合法的。</pre><p><strong>示例 3：</strong></p><pre><b>输入：</b>pairs = [[1,2],[1,3],[2,1]]<b>输出：</b>[[1,2],[2,1],[1,3]]<strong>解释：</strong>输出的是一个合法重新排列，因为每一个 end<sub>i-1</sub> 都等于 start<sub>i</sub> 。end<sub>0</sub> = 2 == 2 = start<sub>1</sub>end<sub>1</sub> = 1 == 1 = start<sub>2</sub></pre><p> </p><p><strong>提示：</strong></p><ul><li><code>1 <= pairs.length <= 10<sup>5</sup></code></li><li><code>pairs[i].length == 2</code></li><li><code>0 <= start<sub>i</sub>, end<sub>i</sub> <= 10<sup>9</sup></code></li><li><code>start<sub>i</sub> != end<sub>i</sub></code></li><li><code>pairs</code> 中不存在一模一样的数对。</li><li>至少 <strong>存在</strong> 一个合法的 <code>pairs</code> 重新排列。</li></ul>",
-  "difficulty": "Hard",
+  "id": "2086",
+  "title": "Minimum Number of Food Buckets to Feed the Hamsters",
+  "title_zh": "喂食仓鼠的最小食物桶数",
+  "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
+  "link": "https://leetcode.cn/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/",
+  "content": "<p>You are given a <strong>0-indexed</strong> string <code>hamsters</code> where <code>hamsters[i]</code> is either:</p><ul><li><code>&#39;H&#39;</code> indicating that there is a hamster at index <code>i</code>, or</li><li><code>&#39;.&#39;</code> indicating that index <code>i</code> is empty.</li></ul><p>You will add some number of food buckets at the empty indices in order to feed the hamsters. A hamster can be fed if there is at least one food bucket to its left or to its right. More formally, a hamster at index <code>i</code> can be fed if you place a food bucket at index <code>i - 1</code> <strong>and/or</strong> at index <code>i + 1</code>.</p><p>Return <em>the minimum number of food buckets you should <strong>place at empty indices</strong> to feed all the hamsters or </em><code>-1</code><em> if it is impossible to feed all of them</em>.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><img alt=\"\" src=\"https://assets.leetcode.com/uploads/2022/11/01/example1.png\" style=\"width: 482px; height: 162px;\" /><pre><strong>Input:</strong> hamsters = \"H..H\"<strong>Output:</strong> 2<strong>Explanation:</strong> We place two food buckets at indices 1 and 2.It can be shown that if we place only one food bucket, one of the hamsters will not be fed.</pre><p><strong class=\"example\">Example 2:</strong></p><img alt=\"\" src=\"https://assets.leetcode.com/uploads/2022/11/01/example2.png\" style=\"width: 602px; height: 162px;\" /><pre><strong>Input:</strong> hamsters = \".H.H.\"<strong>Output:</strong> 1<strong>Explanation:</strong> We place one food bucket at index 2.</pre><p><strong class=\"example\">Example 3:</strong></p><img alt=\"\" src=\"https://assets.leetcode.com/uploads/2022/11/01/example3.png\" style=\"width: 602px; height: 162px;\" /><pre><strong>Input:</strong> hamsters = \".HHH.\"<strong>Output:</strong> -1<strong>Explanation:</strong> If we place a food bucket at every empty index as shown, the hamster at index 2 will not be able to eat.</pre><p> </p><p><strong>Constraints:</strong></p><ul><li><code>1 <= hamsters.length <= 10<sup>5</sup></code></li><li><code>hamsters[i]</code> is either<code>&#39;H&#39;</code> or <code>&#39;.&#39;</code>.</li></ul>",
+  "translatedContent": "<p>给你一个下标从 <strong>0</strong> 开始的字符串 <code>hamsters</code> ，其中 <code>hamsters[i]</code>  要么是：</p><ul><li><code>'H'</code> 表示有一个仓鼠在下标 <code>i</code> ，或者</li><li><code>'.'</code> 表示下标 <code>i</code> 是空的。</li></ul><p>你将要在空的位置上添加一定数量的食物桶来喂养仓鼠。如果仓鼠的左边或右边至少有一个食物桶，就可以喂食它。更正式地说，如果你在位置 <code>i - 1</code> <strong>或者</strong> <code>i + 1</code> 放置一个食物桶，就可以喂养位置为 <code>i</code> 处的仓鼠。</p><p>在 <strong>空的位置</strong> 放置食物桶以喂养所有仓鼠的前提下，请你返回需要的 <strong>最少</strong> 食物桶数。如果无解请返回 <code>-1</code> 。</p><p> </p><p><strong>示例 1：</strong></p><p><strong><img alt=\"\" src=\"https://pic.leetcode.cn/1710141378-bfEGUX-image.png\" style=\"width: 482px; height: 162px;\" /></strong></p><pre><b>输入：</b>hamsters = \"H..H\"<b>输出：</b>2<strong>解释：</strong>我们可以在下标为 1 和 2 处放食物桶。可以发现如果我们只放置 1 个食物桶，其中一只仓鼠将得不到喂养。</pre><p><strong>示例 2：</strong></p><p><strong><img alt=\"\" src=\"https://pic.leetcode.cn/1710141384-oLAScv-image.png\" style=\"width: 602px; height: 162px;\" /></strong></p><pre><b>输入：</b>street = \".H.H.\"<b>输出：</b>1<strong>解释：</strong>我们可以在下标为 2 处放置一个食物桶。</pre><p><strong>示例 3：</strong></p><pre><b>输入：</b>street = \".HHH.\"<b>输出：</b>-1<strong>解释：</strong>如果我们如图那样在每个空位放置食物桶，下标 2 处的仓鼠将吃不到食物。</pre><p> </p><p><strong>提示：</strong></p><ul><li><code>1 <= hamsters.length <= 10<sup>5</sup></code></li><li><code>hamsters[i]</code> 要么是 <code>'H'</code> ，要么是 <code>'.'</code> 。</li></ul>",
+  "difficulty": "Medium",
   "topicTags": [
     {
-      "name": "Depth-First Search",
-      "slug": "depth-first-search",
-      "translatedName": "深度优先搜索"
+      "name": "Greedy",
+      "slug": "greedy",
+      "translatedName": "贪心"
     },
     {
-      "name": "Graph",
-      "slug": "graph",
-      "translatedName": "图"
+      "name": "String",
+      "slug": "string",
+      "translatedName": "字符串"
     },
     {
-      "name": "Array",
-      "slug": "array",
-      "translatedName": "数组"
-    },
-    {
-      "name": "欧拉路径",
-      "slug": "eulerian-path",
-      "translatedName": null
-    },
-    {
-      "name": "Eulerian Circuit",
-      "slug": "eulerian-circuit",
-      "translatedName": "欧拉回路"
-    },
-    {
-      "name": "半欧拉图",
-      "slug": "semi-eulerian-graph",
-      "translatedName": null
+      "name": "Dynamic Programming",
+      "slug": "dynamic-programming",
+      "translatedName": "动态规划"
     }
   ],
-  "date": "2026-12-06"
+  "date": "2026-12-07"
 }
