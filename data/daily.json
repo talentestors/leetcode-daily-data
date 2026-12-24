@@ -1,28 +1,23 @@
 {
-  "id": "2262",
-  "title": "Total Appeal of A String",
-  "title_zh": "字符串的总引力",
-  "slug": "total-appeal-of-a-string",
-  "link": "https://leetcode.cn/problems/total-appeal-of-a-string/",
-  "content": "<p>The <b>appeal</b> of a string is the number of <strong>distinct</strong> characters found in the string.</p><ul><li>For example, the appeal of <code>\"abbca\"</code> is <code>3</code> because it has <code>3</code> distinct characters: <code>&#39;a&#39;</code>, <code>&#39;b&#39;</code>, and <code>&#39;c&#39;</code>.</li></ul><p>Given a string <code>s</code>, return <em>the <strong>total appeal of all of its <strong>substrings</strong>.</strong></em></p><p>A <strong>substring</strong> is a contiguous sequence of characters within a string.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><pre><strong>Input:</strong> s = \"abbca\"<strong>Output:</strong> 28<strong>Explanation:</strong> The following are the substrings of \"abbca\":- Substrings of length 1: \"a\", \"b\", \"b\", \"c\", \"a\" have an appeal of 1, 1, 1, 1, and 1 respectively. The sum is 5.- Substrings of length 2: \"ab\", \"bb\", \"bc\", \"ca\" have an appeal of 2, 1, 2, and 2 respectively. The sum is 7.- Substrings of length 3: \"abb\", \"bbc\", \"bca\" have an appeal of 2, 2, and 3 respectively. The sum is 7.- Substrings of length 4: \"abbc\", \"bbca\" have an appeal of 3 and 3 respectively. The sum is 6.- Substrings of length 5: \"abbca\" has an appeal of 3. The sum is 3.The total sum is 5 + 7 + 7 + 6 + 3 = 28.</pre><p><strong class=\"example\">Example 2:</strong></p><pre><strong>Input:</strong> s = \"code\"<strong>Output:</strong> 20<strong>Explanation:</strong> The following are the substrings of \"code\":- Substrings of length 1: \"c\", \"o\", \"d\", \"e\" have an appeal of 1, 1, 1, and 1 respectively. The sum is 4.- Substrings of length 2: \"co\", \"od\", \"de\" have an appeal of 2, 2, and 2 respectively. The sum is 6.- Substrings of length 3: \"cod\", \"ode\" have an appeal of 3 and 3 respectively. The sum is 6.- Substrings of length 4: \"code\" has an appeal of 4. The sum is 4.The total sum is 4 + 6 + 6 + 4 = 20.</pre><p> </p><p><strong>Constraints:</strong></p><ul><li><code>1 <= s.length <= 10<sup>5</sup></code></li><li><code>s</code> consists of lowercase English letters.</li></ul>",
-  "translatedContent": "<p>字符串的 <strong>引力</strong> 定义为：字符串中 <strong>不同</strong> 字符的数量。</p><ul><li>例如，<code>\"abbca\"</code> 的引力为 <code>3</code> ，因为其中有 <code>3</code> 个不同字符 <code>'a'</code>、<code>'b'</code> 和 <code>'c'</code> 。</li></ul><p>给你一个字符串 <code>s</code> ，返回 <strong>其所有子字符串的总引力</strong> <strong>。</strong></p><p><strong>子字符串</strong> 定义为：字符串中的一个连续字符序列。</p><p> </p><p><strong>示例 1：</strong></p><pre><strong>输入：</strong>s = \"abbca\"<strong>输出：</strong>28<strong>解释：</strong>\"abbca\" 的子字符串有：- 长度为 1 的子字符串：\"a\"、\"b\"、\"b\"、\"c\"、\"a\" 的引力分别为 1、1、1、1、1，总和为 5 。- 长度为 2 的子字符串：\"ab\"、\"bb\"、\"bc\"、\"ca\" 的引力分别为 2、1、2、2 ，总和为 7 。- 长度为 3 的子字符串：\"abb\"、\"bbc\"、\"bca\" 的引力分别为 2、2、3 ，总和为 7 。- 长度为 4 的子字符串：\"abbc\"、\"bbca\" 的引力分别为 3、3 ，总和为 6 。- 长度为 5 的子字符串：\"abbca\" 的引力为 3 ，总和为 3 。引力总和为 5 + 7 + 7 + 6 + 3 = 28 。</pre><p><strong>示例 2：</strong></p><pre><strong>输入：</strong>s = \"code\"<strong>输出：</strong>20<strong>解释：</strong>\"code\" 的子字符串有：- 长度为 1 的子字符串：\"c\"、\"o\"、\"d\"、\"e\" 的引力分别为 1、1、1、1 ，总和为 4 。- 长度为 2 的子字符串：\"co\"、\"od\"、\"de\" 的引力分别为 2、2、2 ，总和为 6 。- 长度为 3 的子字符串：\"cod\"、\"ode\" 的引力分别为 3、3 ，总和为 6 。- 长度为 4 的子字符串：\"code\" 的引力为 4 ，总和为 4 。引力总和为 4 + 6 + 6 + 4 = 20 。</pre><p> </p><p><strong>提示：</strong></p><ul><li><code>1 <= s.length <= 10<sup>5</sup></code></li><li><code>s</code> 由小写英文字母组成</li></ul>",
-  "difficulty": "Hard",
+  "id": "319",
+  "title": "Bulb Switcher",
+  "title_zh": "灯泡开关",
+  "slug": "bulb-switcher",
+  "link": "https://leetcode.cn/problems/bulb-switcher/",
+  "content": "<p>There are <code>n</code> bulbs that are initially off. You first turn on all the bulbs, then you turn off every second bulb.</p><p>On the third round, you toggle every third bulb (turning on if it&#39;s off or turning off if it&#39;s on). For the <code>i<sup>th</sup></code> round, you toggle every <code>i</code> bulb. For the <code>n<sup>th</sup></code> round, you only toggle the last bulb.</p><p>Return <em>the number of bulbs that are on after <code>n</code> rounds</em>.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><img alt=\"\" src=\"https://assets.leetcode.com/uploads/2020/11/05/bulb.jpg\" style=\"width: 421px; height: 321px;\" /><pre><strong>Input:</strong> n = 3<strong>Output:</strong> 1<strong>Explanation:</strong> At first, the three bulbs are [off, off, off].After the first round, the three bulbs are [on, on, on].After the second round, the three bulbs are [on, off, on].After the third round, the three bulbs are [on, off, off]. So you should return 1 because there is only one bulb is on.</pre><p><strong class=\"example\">Example 2:</strong></p><pre><strong>Input:</strong> n = 0<strong>Output:</strong> 0</pre><p><strong class=\"example\">Example 3:</strong></p><pre><strong>Input:</strong> n = 1<strong>Output:</strong> 1</pre><p> </p><p><strong>Constraints:</strong></p><ul><li><code>0 <= n <= 10<sup>9</sup></code></li></ul>",
+  "translatedContent": "<p>初始时有 <code>n</code><em> </em>个灯泡处于关闭状态。第一轮，你将会打开所有灯泡。接下来的第二轮，你将会每两个灯泡关闭第二个。</p><p>第三轮，你每三个灯泡就切换第三个灯泡的开关（即，打开变关闭，关闭变打开）。第 <code>i</code> 轮，你每 <code>i</code> 个灯泡就切换第 <code>i</code> 个灯泡的开关。直到第 <code>n</code> 轮，你只需要切换最后一个灯泡的开关。</p><p>找出并返回 <code>n</code><em> </em>轮后有多少个亮着的灯泡。</p><p> </p><p><strong>示例 1：</strong></p><p><img alt=\"\" src=\"https://assets.leetcode.com/uploads/2020/11/05/bulb.jpg\" style=\"width: 421px; height: 321px;\" /></p><pre><strong>输入：</strong>n =<strong> </strong>3<strong>输出：</strong>1 <strong>解释：</strong>初始时, 灯泡状态 <strong>[关闭, 关闭, 关闭]</strong>.第一轮后, 灯泡状态 <strong>[开启, 开启, 开启]</strong>.第二轮后, 灯泡状态 <strong>[开启, 关闭, 开启]</strong>.第三轮后, 灯泡状态 <strong>[开启, 关闭, 关闭]</strong>. 你应该返回 1，因为只有一个灯泡还亮着。</pre><p><strong>示例 2：</strong></p><pre><strong>输入：</strong>n = 0<strong>输出：</strong>0</pre><p><strong>示例 3：</strong></p><pre><strong>输入：</strong>n = 1<strong>输出：</strong>1</pre><p> </p><p><strong>提示：</strong></p><ul><li><code>0 <= n <= 10<sup>9</sup></code></li></ul>",
+  "difficulty": "Medium",
   "topicTags": [
     {
-      "name": "Hash Table",
-      "slug": "hash-table",
-      "translatedName": "哈希表"
+      "name": "Brainteaser",
+      "slug": "brainteaser",
+      "translatedName": "脑筋急转弯"
     },
     {
-      "name": "String",
-      "slug": "string",
-      "translatedName": "字符串"
-    },
-    {
-      "name": "Dynamic Programming",
-      "slug": "dynamic-programming",
-      "translatedName": "动态规划"
+      "name": "Math",
+      "slug": "math",
+      "translatedName": "数学"
     }
   ],
-  "date": "2026-12-23"
+  "date": "2026-12-24"
 }
