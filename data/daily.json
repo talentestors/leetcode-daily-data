@@ -1,27 +1,22 @@
 {
-  "id": "3842",
-  "title": "Toggle Light Bulbs",
-  "title_zh": "切换打开灯泡",
-  "slug": "toggle-light-bulbs",
-  "link": "https://leetcode.cn/problems/toggle-light-bulbs/",
-  "content": "<p>You are given an array <code>bulbs</code> of integers between 1 and 100.</p><p>There are 100 light bulbs numbered from 1 to 100. All of them are switched off initially.</p><p>For each element <code>bulbs[i]</code> in the array <code>bulbs</code>:</p><ul><li>If the <code>bulbs[i]<sup>th</sup></code> light bulb is currently off, switch it on.</li><li>Otherwise, switch it off.</li></ul><p>Return the list of integers denoting the light bulbs that are on in the end, <strong>sorted</strong> in <strong>ascending</strong> order. If no bulb is on, return an empty list.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><div class=\"example-block\"><p><strong>Input:</strong> bulbs<span class=\"example-io\"> = [10,30,20,10]</span></p><p><strong>Output:</strong> <span class=\"example-io\">[20,30]</span></p><p><strong>Explanation:</strong></p><ul><li>The <code>bulbs[0] = 10<sup>th</sup></code> light bulb is currently off. We switch it on.</li><li>The <code>bulbs[1] = 30<sup>th</sup></code> light bulb is currently off. We switch it on.</li><li>The <code>bulbs[2] = 20<sup>th</sup></code> light bulb is currently off. We switch it on.</li><li>The <code>bulbs[3] = 10<sup>th</sup></code> light bulb is currently on. We switch it off.</li><li>In the end, the 20<sup>th</sup> and the 30<sup>th</sup> light bulbs are on.</li></ul></div><p><strong class=\"example\">Example 2:</strong></p><div class=\"example-block\"><p><strong>Input:</strong> bulbs<span class=\"example-io\"> = [100,100]</span></p><p><strong>Output:</strong> <span class=\"example-io\">[]</span></p><p><strong>Explanation:</strong></p><ul><li>The <code>bulbs[0] = 100<sup>th</sup></code> light bulb is currently off. We switch it on.</li><li>The <code>bulbs[1] = 100<sup>th</sup></code> light bulb is currently on. We switch it off.</li><li>In the end, no light bulb is on.</li></ul></div><p> </p><p><strong>Constraints:</strong></p><ul><li><code>1 <= bulbs.length <= 100</code></li><li><code>1 <= bulbs[i] <= 100</code></li></ul>",
-  "translatedContent": "<p>给你一个整数数组 <code>bulbs</code>，其中每个元素的取值范围为 1 到 100。</p><p>有 100 个电灯泡，按从 1 到 100 编号，初始时所有灯泡均为关闭状态。</p><p>对于数组 <code>bulbs</code> 中的每一个元素 <code>bulbs[i]</code>，执行以下操作：</p><ul><li>如果第 <code>bulbs[i]</code> 个灯泡当前是关闭状态，将其打开。</li><li>如果第 <code>bulbs[i]</code> 个灯泡当前是打开状态，将其关闭。</li></ul><p>返回一个整数列表，表示最终处于打开状态的灯泡编号，<strong>按升序排列</strong>。如果没有灯泡是打开的，返回一个空列表。</p><p> </p><p><strong class=\"example\">示例 1：</strong></p><div class=\"example-block\"><p><strong>输入：</strong> bulbs<span class=\"example-io\"> = [10,30,20,10]</span></p><p><strong>输出：</strong> <span class=\"example-io\">[20,30]</span></p><p><strong>解释：</strong></p><ul><li>第 <code>bulbs[0] = 10</code> 个灯泡当前是关闭状态，将其打开。</li><li>第 <code>bulbs[1] = 30</code> 个灯泡当前是关闭状态，将其打开。</li><li>第 <code>bulbs[2] = 20</code> 个灯泡当前是关闭状态，将其打开。</li><li>第 <code>bulbs[3] = 10</code> 个灯泡当前是打开状态，将其关闭。</li><li>最终，第 20 个和第 30 个灯泡处于打开状态。</li></ul></div><p><strong class=\"example\">示例 2：</strong></p><div class=\"example-block\"><p><strong>输入：</strong> bulbs<span class=\"example-io\"> = [100,100]</span></p><p><strong>输出：</strong> <span class=\"example-io\">[]</span></p><p><strong>解释：</strong></p><ul><li>第 <code>bulbs[0] = 100</code> 个灯泡当前是关闭状态，将其打开。</li><li>第 <code>bulbs[1] = 100</code> 个灯泡当前是打开状态，将其关闭。</li><li>最终，没有灯泡处于打开状态。</li></ul></div><p> </p><p><strong>提示：</strong></p><ul><li><code>1 <= bulbs.length <= 100</code></li><li><code>1 <= bulbs[i] <= 100</code></li></ul>",
+  "id": "3894",
+  "title": "Traffic Signal Color",
+  "title_zh": "交通信号灯的颜色",
+  "slug": "traffic-signal-color",
+  "link": "https://leetcode.cn/problems/traffic-signal-color/",
+  "content": "<p>You are given an integer <code>timer</code> representing the remaining time (in seconds) on a traffic signal.</p><p>The signal follows these rules:</p><ul><li>If <code>timer == 0</code>, the signal is <code>\"Green\"</code></li><li>If <code>timer == 30</code>, the signal is <code>\"Orange\"</code></li><li>If <code>30 < timer <= 90</code>, the signal is <code>\"Red\"</code></li></ul><p>Return the current state of the signal. If none of the above conditions are met, return <code>\"Invalid\"</code>.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><div class=\"example-block\"><p><strong>Input:</strong> <span class=\"example-io\">timer = 60</span></p><p><strong>Output:</strong> <span class=\"example-io\">\"Red\"</span></p><p><strong>Explanation:</strong></p><p>Since <code>timer = 60</code>, and <code>30 < timer <= 90</code>, the answer is <code>\"Red\"</code>.</p></div><p><strong class=\"example\">Example 2:</strong></p><div class=\"example-block\"><p><strong>Input:</strong> <span class=\"example-io\">timer = 5</span></p><p><strong>Output:</strong> <span class=\"example-io\">\"Invalid\"</span></p><p><strong>Explanation:</strong></p><p>Since <code>timer = 5</code>, it does not satisfy any of the given conditions, the answer is <code>\"Invalid\"</code>.</p></div><p> </p><p><strong>Constraints:</strong></p><ul><li><code>0 <= timer <= 1000</code></li></ul>",
+  "translatedContent": "<p>给你一个整数 <code>timer</code>，表示交通信号灯上的剩余时间（以秒为单位）。</p><p>信号灯遵循以下规则：</p><ul><li>如果 <code>timer == 0</code>，信号灯为 <code>\"Green\"</code></li><li>如果 <code>timer == 30</code>，信号灯为 <code>\"Orange\"</code></li><li>如果 <code>30 < timer <= 90</code>，信号灯为 <code>\"Red\"</code></li></ul><p>返回信号灯的当前状态。如果均不满足上述条件，返回 <code>\"Invalid\"</code>。</p><p> </p><p><strong class=\"example\">示例 1：</strong></p><div class=\"example-block\"><p><strong>输入：</strong> <span class=\"example-io\">timer = 60</span></p><p><strong>输出：</strong> <span class=\"example-io\">\"Red\"</span></p><p><strong>解释：</strong></p><p>因为 <code>timer = 60</code>，且 <code>30 < timer <= 90</code>，所以答案是 <code>\"Red\"</code>。</p></div><p><strong class=\"example\">示例 2：</strong></p><div class=\"example-block\"><p><strong>输入：</strong> <span class=\"example-io\">timer = 5</span></p><p><strong>输出：</strong> <span class=\"example-io\">\"Invalid\"</span></p><p><strong>解释：</strong></p><p>因为 <code>timer = 5</code>，不满足任何给定的条件，所以答案是 <code>\"Invalid\"</code>。</p></div><p> </p><p><strong>提示：</strong></p><ul><li><code>0 <= timer <= 1000</code></li></ul>",
   "difficulty": "Easy",
   "topicTags": [
     {
-      "name": "Array",
-      "slug": "array",
-      "translatedName": "数组"
+      "name": "Math",
+      "slug": "math",
+      "translatedName": "数学"
     },
     {
-      "name": "Hash Table",
-      "slug": "hash-table",
-      "translatedName": "哈希表"
-    },
-    {
-      "name": "Sorting",
-      "slug": "sorting",
-      "translatedName": "排序"
+      "name": "String",
+      "slug": "string",
+      "translatedName": "字符串"
     },
     {
       "name": "Simulation",
@@ -29,5 +24,5 @@
       "translatedName": "模拟"
     }
   ],
-  "date": "2026-12-26"
+  "date": "2026-12-27"
 }
