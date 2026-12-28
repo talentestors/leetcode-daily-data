@@ -1,28 +1,23 @@
 {
-  "id": "3894",
-  "title": "Traffic Signal Color",
-  "title_zh": "交通信号灯的颜色",
-  "slug": "traffic-signal-color",
-  "link": "https://leetcode.cn/problems/traffic-signal-color/",
-  "content": "<p>You are given an integer <code>timer</code> representing the remaining time (in seconds) on a traffic signal.</p><p>The signal follows these rules:</p><ul><li>If <code>timer == 0</code>, the signal is <code>\"Green\"</code></li><li>If <code>timer == 30</code>, the signal is <code>\"Orange\"</code></li><li>If <code>30 < timer <= 90</code>, the signal is <code>\"Red\"</code></li></ul><p>Return the current state of the signal. If none of the above conditions are met, return <code>\"Invalid\"</code>.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><div class=\"example-block\"><p><strong>Input:</strong> <span class=\"example-io\">timer = 60</span></p><p><strong>Output:</strong> <span class=\"example-io\">\"Red\"</span></p><p><strong>Explanation:</strong></p><p>Since <code>timer = 60</code>, and <code>30 < timer <= 90</code>, the answer is <code>\"Red\"</code>.</p></div><p><strong class=\"example\">Example 2:</strong></p><div class=\"example-block\"><p><strong>Input:</strong> <span class=\"example-io\">timer = 5</span></p><p><strong>Output:</strong> <span class=\"example-io\">\"Invalid\"</span></p><p><strong>Explanation:</strong></p><p>Since <code>timer = 5</code>, it does not satisfy any of the given conditions, the answer is <code>\"Invalid\"</code>.</p></div><p> </p><p><strong>Constraints:</strong></p><ul><li><code>0 <= timer <= 1000</code></li></ul>",
-  "translatedContent": "<p>给你一个整数 <code>timer</code>，表示交通信号灯上的剩余时间（以秒为单位）。</p><p>信号灯遵循以下规则：</p><ul><li>如果 <code>timer == 0</code>，信号灯为 <code>\"Green\"</code></li><li>如果 <code>timer == 30</code>，信号灯为 <code>\"Orange\"</code></li><li>如果 <code>30 < timer <= 90</code>，信号灯为 <code>\"Red\"</code></li></ul><p>返回信号灯的当前状态。如果均不满足上述条件，返回 <code>\"Invalid\"</code>。</p><p> </p><p><strong class=\"example\">示例 1：</strong></p><div class=\"example-block\"><p><strong>输入：</strong> <span class=\"example-io\">timer = 60</span></p><p><strong>输出：</strong> <span class=\"example-io\">\"Red\"</span></p><p><strong>解释：</strong></p><p>因为 <code>timer = 60</code>，且 <code>30 < timer <= 90</code>，所以答案是 <code>\"Red\"</code>。</p></div><p><strong class=\"example\">示例 2：</strong></p><div class=\"example-block\"><p><strong>输入：</strong> <span class=\"example-io\">timer = 5</span></p><p><strong>输出：</strong> <span class=\"example-io\">\"Invalid\"</span></p><p><strong>解释：</strong></p><p>因为 <code>timer = 5</code>，不满足任何给定的条件，所以答案是 <code>\"Invalid\"</code>。</p></div><p> </p><p><strong>提示：</strong></p><ul><li><code>0 <= timer <= 1000</code></li></ul>",
-  "difficulty": "Easy",
+  "id": "3964",
+  "title": "Minimum Lights to Illuminate a Road",
+  "title_zh": "照亮道路的最少灯泡数",
+  "slug": "minimum-lights-to-illuminate-a-road",
+  "link": "https://leetcode.cn/problems/minimum-lights-to-illuminate-a-road/",
+  "content": "<p>You are given an integer array <code>lights</code> of length <code>n</code>, representing positions 0 through <code>n - 1</code> on a road.</p><p>For each position <code>i</code>:</p><ul><li>If <code>lights[i] = v</code>, where <code>v > 0</code>, there is a working bulb at position <code>i</code> that <strong>illuminates</strong> every position from <code>max(0, i - v)</code> to <code>min(n - 1, i + v)</code>, inclusive.</li><li>If <code>lights[i] = 0</code>, there is no working bulb at position <code>i</code>.</li></ul><p>A position is <strong>visible</strong> if it is illuminated by <strong>at least</strong> one working bulb.</p><p>You may install <strong>additional</strong> bulbs at <strong>any</strong> positions. Each additional bulb installed at position <code>j</code> <strong>illuminates</strong> positions from <code>max(0, j - 1)</code> to <code>min(n - 1, j + 1)</code>, inclusive.</p><p>Return the minimum number of additional bulbs required to make <strong>every</strong> position on the road visible.</p><p> </p><p><strong class=\"example\">Example 1:</strong></p><div class=\"example-block\"><p><strong>Input:</strong> <span class=\"example-io\">lights = [0,0,0,0]</span></p><p><strong>Output:</strong> <span class=\"example-io\">2</span></p><p><strong>Explanation:</strong></p><p>One optimal placement is:</p><ul><li>Install an additional bulb at position 1, illuminating positions <code>[0, 1, 2]</code>.</li><li>Install an additional bulb at position 3, illuminating positions <code>[2, 3]</code>.</li></ul><p>Therefore, the minimum number of additional bulbs required is 2.</p></div><p><strong class=\"example\">Example 2:</strong></p><div class=\"example-block\"><p><strong>Input:</strong> <span class=\"example-io\">lights = [0,0,0,2,0]</span></p><p><strong>Output:</strong> <span class=\"example-io\">1</span></p><p><strong>Explanation:</strong></p><ul><li>Since <code>lights[3] = 2</code>, the working bulb at position 3 illuminates positions <code>[1, 2, 3, 4]</code>.</li><li>Installing an additional bulb at position 1 illuminates positions <code>[0, 1, 2]</code>, making every position visible.</li><li>Therefore, the minimum number of additional bulbs required is 1.</li></ul></div><p> </p><p><strong>Constraints:</strong></p><ul><li><code>1 <= n == lights.length <= 10<sup>5</sup></code></li><li><code>0 <= lights[i] <= n</code></li></ul>",
+  "translatedContent": "<p>给你一个长度为 <code>n</code> 的整数数组 <code>lights</code>，表示一条路上从 0 到 <code>n - 1</code> 有 <code>n</code> 个位置。</p><p>对于每个位置 <code>i</code>：</p><ul><li>如果 <code>lights[i] = v</code>，其中 <code>v > 0</code>，则在位置 <code>i</code> 有一个正常工作的灯泡，它 <strong>照亮 </strong>从 <code>max(0, i - v)</code> 到 <code>min(n - 1, i + v)</code>（包含边界）的每个位置。</li><li>如果 <code>lights[i] = 0</code>，则在位置 <code>i</code> 没有正常工作的灯泡。</li></ul><p>如果一个位置被 <strong>至少 </strong>一个正常工作的灯泡照亮，则该位置是 <strong>可见的 </strong>。</p><p>你可以在 <strong>任意 </strong>位置安装 <strong>额外的 </strong>灯泡。每个安装在位置 <code>j</code> 的额外灯泡将<strong>照亮</strong>从 <code>max(0, j - 1)</code> 到 <code>min(n - 1, j + 1)</code>（包含边界）的位置。</p><p>返回使路上 <strong>每个 </strong>位置都可见所需安装的最少额外灯泡数量。</p><p> </p><p><strong class=\"example\">示例 1：</strong></p><div class=\"example-block\"><p><strong>输入：</strong> <span class=\"example-io\">lights = [0,0,0,0]</span></p><p><strong>输出：</strong> <span class=\"example-io\">2</span></p><p><strong>解释：</strong></p><p>一种最优放置方案是：</p><ul><li>在位置 1 安装一个额外的灯泡，照亮位置 <code>[0, 1, 2]</code>。</li><li>在位置 3 安装一个额外的灯泡，照亮位置 <code>[2, 3]</code>。</li></ul><p>因此，所需的最少额外灯泡数量为 2。</p></div><p><strong class=\"example\">示例 2：</strong></p><div class=\"example-block\"><p><strong>输入：</strong> <span class=\"example-io\">lights = [0,0,0,2,0]</span></p><p><strong>输出：</strong> <span class=\"example-io\">1</span></p><p><strong>解释：</strong></p><ul><li>因为 <code>lights[3] = 2</code>，所以位置 3 正常工作的灯泡照亮了位置 <code>[1, 2, 3, 4]</code>。</li><li>在位置 1 安装一个额外的灯泡照亮了位置 <code>[0, 1, 2]</code>，使每个位置都可见。</li><li>因此，所需的最少额外灯泡数量为 1。</li></ul></div><p> </p><p><strong>提示：</strong></p><ul><li><code>1 <= n == lights.length <= 10<sup>5</sup></code></li><li><code>0 <= lights[i] <= n</code></li></ul>",
+  "difficulty": "Medium",
   "topicTags": [
     {
-      "name": "Math",
-      "slug": "math",
-      "translatedName": "数学"
+      "name": "Array",
+      "slug": "array",
+      "translatedName": "数组"
     },
     {
-      "name": "String",
-      "slug": "string",
-      "translatedName": "字符串"
-    },
-    {
-      "name": "Simulation",
-      "slug": "simulation",
-      "translatedName": "模拟"
+      "name": "Prefix Sum",
+      "slug": "prefix-sum",
+      "translatedName": "前缀和"
     }
   ],
-  "date": "2026-12-27"
+  "date": "2026-12-28"
 }
